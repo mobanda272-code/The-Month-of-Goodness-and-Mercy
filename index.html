@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حملة الخير الرمضانية</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --orange: #f97316;
+      --instapay: #6366f1;
+      --whatsapp: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    p.lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .methods {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .box-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .box-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+    }
+
+    .btn-wa:hover {
+      filter: brightness(1.08);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* لوحة المشرف تظهر فقط عند فتح الرابط بـ #admin */
+    #admin-panel {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 9999;
+      background: #020617;
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">🌙 صدقة جارية وخير رمضان</span>
+    <h1>ساهم في الخير معنا</h1>
+    <p class="lead">
+      تبرعك بيفرق ويوصل لمستحقيه. اختار وسيلة التحويل المناسبة ليك أو تواصل معانا مباشرة على واتساب.
+    </p>
+
+    <div class="methods">
+      <div class="box">
+        <div>
+          <div class="box-title">إنستا باي (InstaPay)</div>
+          <div class="box-sub" id="instapay-num">01157588524</div>
+        </div>
+        <button class="copy-btn" onclick="copyText('01157588524', this)">نسخ الرقم</button>
+      </div>
+
+      <div class="box">
+        <div>
+          <div class="box-title">أورانج كاش (Orange Cash)</div>
+          <div class="box-sub">محمد صلاح محمد — <span id="orange-num">01220534125</span></div>
+        </div>
+        <button class="copy-btn" onclick="copyText('01220534125', this)">نسخ الرقم</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a
+        class="btn btn-wa"
+        href="https://wa.me/201290074573?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        تواصل معنا عبر واتساب
+      </a>
+    </div>
+
+    <div class="footer-note">
+      جزاكم الله خيراً على دعمكم ومشاركتكم الخير
+    </div>
+  </div>
+
+  <!-- تظهر هذه اللوحة لك أنت فقط عند فتح الصفحة بـ #admin -->
+  <div id="admin-panel">
+    عدد الأجهزة الفريدة المسجلة: <strong id="unique-devices-count">0</strong>
+  </div>
+
+  <script>
+    function copyText(val, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      const oldText = btn.textContent;
+      btn.textContent = "تم النسخ ✓";
+      setTimeout(() => {
+        btn.textContent = oldText;
+      }, 1500);
+    }
+
+    (function () {
+      const DEVICE_KEY = "khair_unique_device_id_v1";
+      const COUNTED_KEY = "khair_device_counted_flag_v1";
+      const STATS_KEY = "khair_unique_devices_list_v1";
+
+      function getCookie(name) {
+        const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+        return match ? decodeURIComponent(match[2]) : null;
+      }
+
+      function setCookie(name, value, days) {
+        const d = new Date();
+        d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+        document.cookie = name + "=" + encodeURIComponent(value) + ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax";
+      }
+
+      function generateDeviceId() {
+        return "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+      }
+
+      try {
+        let deviceId = localStorage.getItem(DEVICE_KEY) || getCookie(DEVICE_KEY);
+        if (!deviceId) {
+          deviceId = generateDeviceId();
+        }
+        localStorage.setItem(DEVICE_KEY, deviceId);
+        setCookie(DEVICE_KEY, deviceId, 365);
+
+        let devicesList = [];
+        try {
+          devicesList = JSON.parse(localStorage.getItem(STATS_KEY) || "[]");
+          if (!Array.isArray(devicesList)) devicesList = [];
+        } catch (_) {
+          devicesList = [];
+        }
+
+        const alreadyCountedOnDevice =
+          localStorage.getItem(COUNTED_KEY) === "1" || getCookie(COUNTED_KEY) === "1";
+
+        if (!alreadyCountedOnDevice) {
+          if (!devicesList.includes(deviceId)) {
+            devicesList.push(deviceId);
+            localStorage.setItem(STATS_KEY, JSON.stringify(devicesList));
+          }
+          localStorage.setItem(COUNTED_KEY, "1");
+          setCookie(COUNTED_KEY, "1", 365);
+        }
+
+        if (window.location.hash === "#admin") {
+          const panel = document.getElementById("admin-panel");
+          const countEl = document.getElementById("unique-devices-count");
+          if (panel && countEl) {
+            countEl.textContent = String(devicesList.length);
+            panel.style.display = "block";
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
